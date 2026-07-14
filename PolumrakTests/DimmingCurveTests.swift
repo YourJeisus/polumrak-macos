@@ -1,4 +1,5 @@
 import XCTest
+import AppKit
 @testable import Polumrak
 
 final class DimmingCurveTests: XCTestCase {
@@ -45,6 +46,35 @@ final class DimmingCurveTests: XCTestCase {
             DimmingCurve.overlayAlpha(for: 1),
             accuracy: 0.000_001
         )
+    }
+}
+
+final class OverlayWindowConfigurationTests: XCTestCase {
+    func testOverlayUsesPersistentAllSpacesConfiguration() {
+        XCTAssertEqual(
+            OverlayWindowConfiguration.transitionLevel.rawValue,
+            NSWindow.Level.screenSaver.rawValue - 1
+        )
+        XCTAssertEqual(
+            OverlayWindowConfiguration.controlsPresentedLevel.rawValue,
+            NSWindow.Level.mainMenu.rawValue - 1
+        )
+        XCTAssertLessThan(
+            OverlayWindowConfiguration.transitionLevel.rawValue,
+            NSWindow.Level.screenSaver.rawValue
+        )
+        XCTAssertLessThan(
+            OverlayWindowConfiguration.controlsPresentedLevel.rawValue,
+            NSWindow.Level.mainMenu.rawValue
+        )
+
+        let behavior = OverlayWindowConfiguration.collectionBehavior
+        XCTAssertTrue(behavior.contains(.canJoinAllSpaces))
+        XCTAssertTrue(behavior.contains(.canJoinAllApplications))
+        XCTAssertTrue(behavior.contains(.fullScreenAuxiliary))
+        XCTAssertTrue(behavior.contains(.fullScreenDisallowsTiling))
+        XCTAssertTrue(behavior.contains(.stationary))
+        XCTAssertTrue(behavior.contains(.ignoresCycle))
     }
 }
 

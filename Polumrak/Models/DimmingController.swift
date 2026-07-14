@@ -339,6 +339,8 @@ final class DimmingController: ObservableObject {
             try? await Task.sleep(for: .milliseconds(500))
             guard !Task.isCancelled, let self else { return }
 
+            // Display topology can settle in more than one pass after wake or
+            // hot-plug. This delayed reconciliation is never used for Spaces.
             self.overlayManager.rebuildWindows()
             let requestedWhitePoint = self.isEnabled ? self.whitePointStrength : 0.0
             self.whitePointStatus = self.whitePointController.synchronizeAndApply(
