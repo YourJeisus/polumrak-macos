@@ -5,10 +5,10 @@ import CoreGraphics
 final class OverlayManager {
     private var windows: [CGDirectDisplayID: OverlayPanel] = [:]
     private var currentAlpha = 0.0
+    private var controlsPresented = false
     private var screenObserver: NSObjectProtocol?
     private var wakeObserver: NSObjectProtocol?
-    private var spaceObserver: NSObjectProtocol?
-    private var applicationObservers: [NSObjectProtocol] = []
+    private var applicationResignObserver: NSObjectProtocol?
 
     var onDisplayEnvironmentChanged: (() -> Void)?
 
@@ -37,36 +37,15 @@ final class OverlayManager {
             }
         }
 
-        spaceObserver = NSWorkspace.shared.notificationCenter.addObserver(
-            forName: NSWorkspace.activeSpaceDidChangeNotification,
+        applicationResignObserver = NotificationCenter.default.addObserver(
+            forName: NSApplication.didResignActiveNotification,
             object: nil,
             queue: .main
         ) { [weak self] _ in
             MainActor.assumeIsolated {
-                self?.reassertVisibleWindows()
+                self?.setControlsPresented(false)
             }
         }
-
-        applicationObservers = [
-            NotificationCenter.default.addObserver(
-                forName: NSApplication.didBecomeActiveNotification,
-                object: nil,
-                queue: .main
-            ) { [weak self] _ in
-                MainActor.assumeIsolated {
-                    self?.setControlsPresented(true)
-                }
-            },
-            NotificationCenter.default.addObserver(
-                forName: NSApplication.didResignActiveNotification,
-                object: nil,
-                queue: .main
-            ) { [weak self] _ in
-                MainActor.assumeIsolated {
-                    self?.setControlsPresented(false)
-                }
-            }
-        ]
 
         rebuildWindows()
     }
@@ -80,20 +59,17 @@ final class OverlayManager {
             NSWorkspace.shared.notificationCenter.removeObserver(wakeObserver)
             self.wakeObserver = nil
         }
-        if let spaceObserver {
-            NSWorkspace.shared.notificationCenter.removeObserver(spaceObserver)
-            self.spaceObserver = nil
+        if let applicationResignObserver {
+            NotificationCenter.default.removeObserver(applicationResignObserver)
+            self.applicationResignObserver = nil
         }
-        for observer in applicationObservers {
-            NotificationCenter.default.removeObserver(observer)
-        }
-        applicationObservers.removeAll()
         for window in windows.values {
             window.orderOut(nil)
             window.close()
         }
         windows.removeAll()
         currentAlpha = 0.0
+        controlsPresented = false
     }
 
     func setOverlayAlpha(_ alpha: Double) {
@@ -131,21 +107,14 @@ final class OverlayManager {
             } else {
                 let window = OverlayPanel(screen: screen)
                 windows[displayID] = window
-                window.setControlsPresented(NSApplication.shared.isActive)
+                window.setControlsPresented(controlsPresented)
                 window.setDimmingAlpha(currentAlpha)
             }
         }
     }
 
-    private func reassertVisibleWindows() {
-        guard currentAlpha > 0.0001 else { return }
-
-        for window in windows.values {
-            window.ensureVisible()
-        }
-    }
-
-    private func setControlsPresented(_ isPresented: Bool) {
+    func setControlsPresented(_ isPresented: Bool) {
+        controlsPresented = isPresented
         for window in windows.values {
             window.setControlsPresented(isPresented)
         }
@@ -158,11 +127,9 @@ final class OverlayManager {
 }
 
 enum OverlayWindowConfiguration {
-    // Stay above the Space transition while remaining below the real screen
-    // saver and login surfaces.
-    static let transitionLevel = NSWindow.Level(
-        rawValue: NSWindow.Level.screenSaver.rawValue - 1
-    )
+    // The screen-saver level keeps this accessory panel composited above
+    // other apps' full-screen Spaces on current macOS releases.
+    static let transitionLevel = NSWindow.Level.screenSaver
     // Keep Polumrak's controls readable whenever its menu bar window is active.
     static let controlsPresentedLevel = NSWindow.Level(
         rawValue: NSWindow.Level.mainMenu.rawValue - 1
@@ -192,6 +159,7 @@ private final class OverlayPanel: NSPanel {
         setFrame(screen.frame, display: false)
         level = OverlayWindowConfiguration.transitionLevel
         collectionBehavior = OverlayWindowConfiguration.collectionBehavior
+        isFloatingPanel = true
         ignoresMouseEvents = true
         acceptsMouseMovedEvents = false
         isOpaque = false

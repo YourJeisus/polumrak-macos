@@ -3,6 +3,10 @@ import CoreGraphics
 
 @MainActor
 final class WhitePointController {
+    static let recoveryRecordsKey = "displayTransfer.recoveryRecords.v1"
+    static let recoveryDirtyKey = "displayTransfer.recoveryDirty.v1"
+    private static let legacyRecoveryMarkerKey = "displayTransfer.needsRecovery"
+
     enum Result: Equatable {
         case off
         case applied
@@ -13,6 +17,12 @@ final class WhitePointController {
     private struct DisplayState {
         let original: TransferFormula
         let lastApplied: TransferFormula
+        let previousApplied: TransferFormula?
+
+        func owns(_ formula: TransferFormula) -> Bool {
+            formula.isApproximatelyEqual(to: lastApplied)
+                || previousApplied?.isApproximatelyEqual(to: formula) == true
+        }
     }
 
     private struct PreparedChange {
@@ -22,7 +32,49 @@ final class WhitePointController {
         let adjusted: TransferFormula
     }
 
+    private struct RecoveryRecord: Codable {
+        let displayID: CGDirectDisplayID
+        let original: TransferFormula
+        let lastApplied: TransferFormula
+        let previousApplied: TransferFormula?
+    }
+
     private var states: [CGDirectDisplayID: DisplayState] = [:]
+    private let defaults: UserDefaults
+    private let restoreColorSync: () -> Void
+    private let activeDisplayIDsProvider: @MainActor () -> [CGDirectDisplayID]
+    private let captureFormula: (CGDirectDisplayID) -> TransferFormula?
+    private let writeFormula: (TransferFormula, CGDirectDisplayID) -> CGError
+    private let beforeApplyingChanges: () -> Void
+
+    init(
+        defaults: UserDefaults = .standard,
+        recoverIfNeeded: Bool = false,
+        activeDisplayIDs: @escaping @MainActor () -> [CGDirectDisplayID] = {
+            WhitePointController.onlineDisplayIDs()
+        },
+        captureFormula: @escaping (CGDirectDisplayID) -> TransferFormula? = {
+            TransferFormula.capture(displayID: $0)
+        },
+        writeFormula: @escaping (TransferFormula, CGDirectDisplayID) -> CGError = {
+            $0.write(to: $1)
+        },
+        beforeApplyingChanges: @escaping () -> Void = {},
+        restoreColorSync: @escaping () -> Void = {
+            CGDisplayRestoreColorSyncSettings()
+        }
+    ) {
+        self.defaults = defaults
+        self.activeDisplayIDsProvider = activeDisplayIDs
+        self.captureFormula = captureFormula
+        self.writeFormula = writeFormula
+        self.beforeApplyingChanges = beforeApplyingChanges
+        self.restoreColorSync = restoreColorSync
+
+        if recoverIfNeeded {
+            recoverInterruptedChanges()
+        }
+    }
 
     func apply(strength: Double) -> Result {
         let clampedStrength = Self.clampedStrength(strength)
@@ -38,13 +90,13 @@ final class WhitePointController {
         prepared.reserveCapacity(displayIDs.count)
 
         for displayID in displayIDs {
-            guard let current = TransferFormula.capture(displayID: displayID) else {
+            guard let current = captureFormula(displayID) else {
                 return .unavailable
             }
 
             let original: TransferFormula
             if let state = states[displayID],
-               current.isApproximatelyEqual(to: state.lastApplied)
+               state.owns(current)
                 || current.isApproximatelyEqual(to: state.original) {
                 original = state.original
             } else {
@@ -61,30 +113,58 @@ final class WhitePointController {
             ))
         }
 
-        var appliedChanges: [PreparedChange] = []
+        persistPlannedRecovery(prepared)
+        beforeApplyingChanges()
         for change in prepared {
-            guard change.adjusted.write(to: change.displayID) == .success else {
-                for applied in appliedChanges.reversed() {
-                    if applied.previous.write(to: applied.displayID) != .success {
-                        // Keep enough state to retry restoration later instead of
-                        // forgetting a display left on our adjusted curve.
-                        states[applied.displayID] = DisplayState(
-                            original: applied.original,
-                            lastApplied: applied.adjusted
-                        )
+            let writeResult = writeFormula(change.adjusted, change.displayID)
+            let verified = captureFormula(change.displayID)
+            guard writeResult == .success,
+                  verified?.isApproximatelyEqual(to: change.adjusted) == true else {
+                for applied in prepared where applied.displayID != change.displayID {
+                    guard let current = captureFormula(applied.displayID),
+                          current.isApproximatelyEqual(to: applied.adjusted) else {
+                        continue
                     }
+                    states[applied.displayID] = DisplayState(
+                        original: applied.original,
+                        lastApplied: applied.adjusted,
+                        previousApplied: applied.previous
+                    )
                 }
+
+                if let verified,
+                   verified.isApproximatelyEqual(to: change.adjusted) {
+                    states[change.displayID] = DisplayState(
+                        original: change.original,
+                        lastApplied: change.adjusted,
+                        previousApplied: change.previous
+                    )
+                } else if verified == nil {
+                    states[change.displayID] = DisplayState(
+                        original: change.original,
+                        lastApplied: change.adjusted,
+                        previousApplied: change.previous
+                    )
+                } else if verified?.isApproximatelyEqual(
+                    to: change.previous
+                ) == false {
+                    // An unexpected third value may belong to ColorSync or
+                    // another utility. Never claim or overwrite it.
+                    states.removeValue(forKey: change.displayID)
+                }
+                persistCurrentRecovery()
                 return .unavailable
             }
-            appliedChanges.append(change)
         }
 
         for change in prepared {
             states[change.displayID] = DisplayState(
                 original: change.original,
-                lastApplied: change.adjusted
+                lastApplied: change.adjusted,
+                previousApplied: nil
             )
         }
+        persistCurrentRecovery(synchronize: false)
 
         return .applied
     }
@@ -105,7 +185,7 @@ final class WhitePointController {
                 continue
             }
 
-            guard let current = TransferFormula.capture(displayID: displayID) else {
+            guard let current = captureFormula(displayID) else {
                 allRestored = false
                 continue
             }
@@ -115,34 +195,235 @@ final class WhitePointController {
                 continue
             }
 
-            if !current.isApproximatelyEqual(to: state.lastApplied) {
+            if !state.owns(current) {
                 // A newer system or third-party curve owns the display now.
                 // Do not overwrite it with an older snapshot.
                 states.removeValue(forKey: displayID)
                 continue
             }
 
-            if state.original.write(to: displayID) == .success {
+            let writeResult = writeFormula(state.original, displayID)
+            let verified = writeResult == .success
+                ? captureFormula(displayID)
+                : nil
+            if writeResult == .success,
+               verified?.isApproximatelyEqual(to: state.original) == true {
                 states.removeValue(forKey: displayID)
             } else {
                 allRestored = false
             }
         }
 
-        return allRestored && states.isEmpty
+        let restored = allRestored && states.isEmpty
+        persistCurrentRecovery()
+        return restored
     }
 
-    func synchronizeAndApply(strength: Double) -> Result {
-        apply(strength: strength)
+    @discardableResult
+    func forceRestoreColorSync() -> Bool {
+        restoreColorSync()
+
+        let activeIDs = Set(activeDisplayIDs())
+        for displayID in Array(states.keys) {
+            guard let state = states[displayID] else { continue }
+            guard activeIDs.contains(displayID) else {
+                states.removeValue(forKey: displayID)
+                continue
+            }
+            guard let current = captureFormula(displayID) else {
+                continue
+            }
+            if current.isApproximatelyEqual(to: state.original)
+                || !state.owns(current) {
+                states.removeValue(forKey: displayID)
+            }
+        }
+        persistCurrentRecovery()
+        return states.isEmpty
     }
 
-    func forceRestoreColorSync() {
-        CGDisplayRestoreColorSyncSettings()
-        states.removeAll()
+    var hasPendingRecovery: Bool {
+        let records = loadRecoveryRecords()
+        return !records.isEmpty
+            || defaults.bool(forKey: Self.recoveryDirtyKey)
+            || defaults.bool(forKey: Self.legacyRecoveryMarkerKey)
+    }
+
+    func recoverInterruptedChanges() {
+        let records = loadRecoveryRecords()
+        guard !records.isEmpty else {
+            if defaults.bool(forKey: Self.recoveryDirtyKey)
+                || defaults.bool(forKey: Self.legacyRecoveryMarkerKey) {
+                // A corrupt journal and the short-lived pre-record format cannot
+                // prove per-display ownership. Migrate only after one guarded
+                // ColorSync reset, with the fallback overlay already visible.
+                restoreColorSync()
+                persistRecoveryRecords([])
+            }
+            clearLegacyRecoveryMarker()
+            return
+        }
+
+        let activeIDs = Set(activeDisplayIDs())
+        var pending: [RecoveryRecord] = []
+
+        for record in records {
+            guard activeIDs.contains(record.displayID) else {
+                // The system reapplies the profile when a disconnected display
+                // returns, matching the live restoration policy below.
+                continue
+            }
+            guard let current = captureFormula(record.displayID) else {
+                states[record.displayID] = DisplayState(
+                    original: record.original,
+                    lastApplied: record.lastApplied,
+                    previousApplied: record.previousApplied
+                )
+                pending.append(record)
+                continue
+            }
+            let recordOwnsCurrent = current.isApproximatelyEqual(
+                to: record.lastApplied
+            ) || record.previousApplied?.isApproximatelyEqual(to: current) == true
+            guard recordOwnsCurrent else {
+                // Another service owns the display now. Never replace its newer
+                // curve with our stale pre-crash snapshot.
+                continue
+            }
+
+            let writeResult = writeFormula(record.original, record.displayID)
+            let verified = writeResult == .success
+                ? captureFormula(record.displayID)
+                : nil
+            if writeResult != .success
+                || verified?.isApproximatelyEqual(to: record.original) != true {
+                states[record.displayID] = DisplayState(
+                    original: record.original,
+                    lastApplied: record.lastApplied,
+                    previousApplied: record.previousApplied
+                )
+                pending.append(record)
+            }
+        }
+
+        persistRecoveryRecords(pending)
+        clearLegacyRecoveryMarker()
+    }
+
+    private func persistPlannedRecovery(_ prepared: [PreparedChange]) {
+        var recordsByID = Dictionary(
+            uniqueKeysWithValues: states.map { displayID, state in
+                (displayID, RecoveryRecord(
+                    displayID: displayID,
+                    original: state.original,
+                    lastApplied: state.lastApplied,
+                    previousApplied: state.previousApplied
+                ))
+            }
+        )
+        for change in prepared {
+            recordsByID[change.displayID] = RecoveryRecord(
+                displayID: change.displayID,
+                original: change.original,
+                lastApplied: change.adjusted,
+                previousApplied: change.previous
+            )
+        }
+        persistRecoveryRecords(Array(recordsByID.values))
+    }
+
+    private func persistCurrentRecovery(synchronize: Bool = true) {
+        let records = states.map { displayID, state in
+            RecoveryRecord(
+                displayID: displayID,
+                original: state.original,
+                lastApplied: state.lastApplied,
+                previousApplied: state.previousApplied
+            )
+        }
+        persistRecoveryRecords(records, synchronize: synchronize)
+    }
+
+    private func loadRecoveryRecords() -> [RecoveryRecord] {
+        guard let data = defaults.data(forKey: Self.recoveryRecordsKey) else {
+            return []
+        }
+        guard let records = try? JSONDecoder().decode(
+            [RecoveryRecord].self,
+            from: data
+        ) else {
+            markRecoveryJournalDirty()
+            return []
+        }
+        let validRecords = records.filter {
+            $0.displayID != 0
+                && $0.original.isValid
+                && $0.lastApplied.isValid
+                && ($0.previousApplied?.isValid ?? true)
+        }
+        if validRecords.count != records.count {
+            markRecoveryJournalDirty()
+            return []
+        }
+        return validRecords
+    }
+
+    private func persistRecoveryRecords(
+        _ records: [RecoveryRecord],
+        synchronize: Bool = true
+    ) {
+        if records.isEmpty {
+            defaults.removeObject(forKey: Self.recoveryRecordsKey)
+            defaults.removeObject(forKey: Self.recoveryDirtyKey)
+        } else {
+            defaults.set(true, forKey: Self.recoveryDirtyKey)
+            if let data = try? JSONEncoder().encode(records) {
+                defaults.set(data, forKey: Self.recoveryRecordsKey)
+            }
+        }
+        if synchronize {
+            // A stale record is safe; a missing record after a crash is not.
+            defaults.synchronize()
+        }
+    }
+
+    private func markRecoveryJournalDirty() {
+        guard !defaults.bool(forKey: Self.recoveryDirtyKey) else { return }
+        defaults.set(true, forKey: Self.recoveryDirtyKey)
+        defaults.synchronize()
+    }
+
+    private func clearLegacyRecoveryMarker() {
+        guard defaults.object(forKey: Self.legacyRecoveryMarkerKey) != nil else {
+            return
+        }
+        defaults.removeObject(forKey: Self.legacyRecoveryMarkerKey)
+        defaults.synchronize()
     }
 
     private func activeDisplayIDs() -> [CGDirectDisplayID] {
-        Array(Set(NSScreen.screens.compactMap(OverlayManager.displayID(for:))))
+        Array(Set(activeDisplayIDsProvider()))
+    }
+
+    private static func onlineDisplayIDs() -> [CGDirectDisplayID] {
+        var displayCount: UInt32 = 0
+        guard CGGetOnlineDisplayList(0, nil, &displayCount) == .success,
+              displayCount > 0 else {
+            return []
+        }
+
+        var displayIDs = Array(
+            repeating: CGDirectDisplayID(0),
+            count: Int(displayCount)
+        )
+        guard CGGetOnlineDisplayList(
+            displayCount,
+            &displayIDs,
+            &displayCount
+        ) == .success else {
+            return []
+        }
+        return Array(displayIDs.prefix(Int(displayCount)))
     }
 
     private static func clampedStrength(_ value: Double) -> Double {
@@ -151,7 +432,7 @@ final class WhitePointController {
     }
 }
 
-private struct TransferFormula {
+struct TransferFormula: Codable {
     let redMin: CGGammaValue
     let redMax: CGGammaValue
     let redGamma: CGGammaValue
@@ -209,12 +490,17 @@ private struct TransferFormula {
             blueMin, blueMax, blueGamma
         ]
         return values.allSatisfy { $0.isFinite }
+            && redMin >= 0 && greenMin >= 0 && blueMin >= 0
+            && redMax <= 1 && greenMax <= 1 && blueMax <= 1
             && redMin < redMax
             && greenMin < greenMax
             && blueMin < blueMax
             && redGamma > 0
             && greenGamma > 0
             && blueGamma > 0
+            && redGamma <= 10
+            && greenGamma <= 10
+            && blueGamma <= 10
     }
 
     func adjusted(strength: Double) -> TransferFormula {

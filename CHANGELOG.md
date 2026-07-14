@@ -6,8 +6,15 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
-- Keep the dimming surface continuously composited while switching Spaces to prevent a bright flash before the overlay appears.
+- Keep the dimming surface at the screen-saver window level so it remains composited above full-screen Spaces.
 - Preserve readable menu bar controls while using the higher transition-safe overlay level.
+- Prevent a second app copy from independently applying display curves.
+- Restore only Polumrak-owned display curves on the next launch if the app was interrupted, without overwriting a newer curve from another service.
+
+### Added
+
+- Add an optional experimental “Smooth fullscreen” mode that splits attenuation between a safety overlay and up to 55% display-curve reduction, reducing full-screen flashes and potentially dimming the hardware cursor.
+- Fall back to the regular overlay automatically when a display rejects the transfer curve.
 
 ## [0.1.0] - 2026-07-14
 

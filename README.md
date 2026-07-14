@@ -29,6 +29,7 @@
 - schedules that work across midnight;
 - native launch-at-login support;
 - global `⌃⌥⌘0` emergency disable shortcut;
+- optional experimental Smooth fullscreen mode for full-screen Space transitions;
 - experimental white-point reduction through public display transfer APIs;
 - no analytics, advertising, or network requests.
 
@@ -79,14 +80,17 @@ xcodebuild build \
 
 The primary mode creates one transparent, input-pass-through window above each display. A logarithmic five-stop exposure curve limits the minimum to 3.1% remaining light, so the app cannot create a fully black screen.
 
-Experimental white-point reduction uses public Core Graphics display transfer APIs. Changes are applied transactionally and restored on disable, display changes, and app termination.
+Smooth fullscreen divides attenuation between the public display transfer curve and a non-zero safety overlay. The display-level part is independent of Spaces and may also affect a hardware-composited cursor; the safety overlay prevents the steady-state screen from returning to full brightness when macOS accepts a curve without visibly applying it. The regular overlay is used automatically if the API rejects the curve.
+
+Experimental display-curve changes are applied transactionally and restored on disable, display changes, app termination, and recovery after an interrupted previous run. Only one app copy may control the curve at a time.
 
 ## Limitations
 
 - Dimming is software-based; it does not change the physical backlight.
 - The filter may appear in screenshots and screen recordings.
 - Login and other protected macOS surfaces are not dimmed.
-- On some newer Macs running macOS 26, the system accepts a display transfer curve without producing a visible change. Primary dimming is unaffected.
+- macOS may composite the pointer in a separate hardware plane, so cursor dimming is display-dependent and is not guaranteed.
+- On some newer Macs running macOS 26, the system accepts and reads back a display transfer curve without producing a visible change. Regular dimming is unaffected; Smooth fullscreen then retains only its safety-overlay portion.
 - Night Shift, True Tone, ColorSync, and other display utilities may interact with experimental white-point reduction.
 
 ## Privacy

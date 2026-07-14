@@ -53,15 +53,11 @@ final class OverlayWindowConfigurationTests: XCTestCase {
     func testOverlayUsesPersistentAllSpacesConfiguration() {
         XCTAssertEqual(
             OverlayWindowConfiguration.transitionLevel.rawValue,
-            NSWindow.Level.screenSaver.rawValue - 1
+            NSWindow.Level.screenSaver.rawValue
         )
         XCTAssertEqual(
             OverlayWindowConfiguration.controlsPresentedLevel.rawValue,
             NSWindow.Level.mainMenu.rawValue - 1
-        )
-        XCTAssertLessThan(
-            OverlayWindowConfiguration.transitionLevel.rawValue,
-            NSWindow.Level.screenSaver.rawValue
         )
         XCTAssertLessThan(
             OverlayWindowConfiguration.controlsPresentedLevel.rawValue,
@@ -124,6 +120,10 @@ final class DimmingControllerRegressionTests: XCTestCase {
             0.05,
             accuracy: 0.000_001
         )
+
+        controller.seamlessModeEnabled = true
+        XCTAssertTrue(controller.seamlessModeEnabled)
+        XCTAssertTrue(defaults.bool(forKey: "dimming.seamlessModeEnabled"))
 
         defaults.set(0.73, forKey: "dimming.level")
         controller.dimmingLevel = .nan
