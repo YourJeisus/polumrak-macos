@@ -1,0 +1,50 @@
+name: Polumrak
+
+options:
+  bundleIdPrefix: app.polumrak
+  deploymentTarget:
+    macOS: "13.0"
+  xcodeVersion: "26.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+
+targets:
+  Polumrak:
+    type: application
+    platform: macOS
+    sources:
+      - path: Polumrak
+        excludes:
+          - Resources/Info.plist
+          - Resources/Polumrak.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.polumrak.Polumrak
+        PRODUCT_NAME: Polumrak
+        INFOPLIST_FILE: Polumrak/Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Polumrak/Resources/Polumrak.entitlements
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+        GENERATE_INFOPLIST_FILE: NO
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 0.1.0
+    scheme:
+      testTargets:
+        - PolumrakTests
+
+  PolumrakTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: PolumrakTests
+    dependencies:
+      - target: Polumrak
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.polumrak.PolumrakTests
+        GENERATE_INFOPLIST_FILE: YES

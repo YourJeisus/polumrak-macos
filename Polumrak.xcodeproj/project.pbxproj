@@ -1,0 +1,505 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00E7F208B67D99E460877067 /* EmergencyHotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A2446113C9FE5613266E4AB /* EmergencyHotKey.swift */; };
+		072A454A4365C9E62ADA30AE /* LaunchAtLoginController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D92DC60804D17611BC47124B /* LaunchAtLoginController.swift */; };
+		09525D6996221EAAE01322F3 /* NightApertureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85EBF56C1B66128D428ADA84 /* NightApertureView.swift */; };
+		0C893E18CD10D66885B54AC5 /* ScheduleGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C81F0C53949A4D5F5518B9A /* ScheduleGate.swift */; };
+		368F366AC8F2554F381C6C8B /* DimmingController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D641ADEA549A573EFCDB47B /* DimmingController.swift */; };
+		657CBA33B2719001949CE43A /* NightSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45D66CBD12187799B67D95F4 /* NightSchedule.swift */; };
+		6B629C2D0F6C499CADD5FD21 /* PolumrakApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C43DC888DA1CF0BC1F7727C5 /* PolumrakApp.swift */; };
+		6F9BA503AFF3EED3BDCD42A8 /* OverlayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF55E16A25D1DAC26632CDDA /* OverlayManager.swift */; };
+		796C76AC1946A064F8B5E80E /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15A27A832564F0750976C467 /* MenuBarView.swift */; };
+		82E4FE54D700FD4D44387721 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0E2A9C02E276049C3DAA433A /* Assets.xcassets */; };
+		940C177824A95209D66CEA07 /* NightTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 585FE9A2438E0D683DB4F903 /* NightTheme.swift */; };
+		AADA4845CF54F8436ECAF0A6 /* DimmingCurve.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86F458873267832B2D911241 /* DimmingCurve.swift */; };
+		C952CB6A254B94AFCD8A3F40 /* PresetButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1830008945BFD08EC49E1DDF /* PresetButton.swift */; };
+		D8CB40F4E773B9EEF5D65F84 /* ScheduleGateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BBCD55E241C1117A0D6FB75 /* ScheduleGateTests.swift */; };
+		E2011B76A39014AA3890A533 /* DimmingCurveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7408A195AA8E4586915733A /* DimmingCurveTests.swift */; };
+		E2E73BA2A4F90BBF6772C64F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C7F2AB0C7897829820B1D10 /* AppDelegate.swift */; };
+		FACA0CB737F25C376A2A4FCC /* NightScheduleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 678D3BA21236FBC5C7BD3D08 /* NightScheduleTests.swift */; };
+		FBFB1F7E6290FEF45AC73DCF /* WhitePointController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 982D9A7A7BFF9C0903657CB0 /* WhitePointController.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A9ACB96C83A0E3A2E951C6AB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6463EE8292638FEFEB8CFC3D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 13D8B8CA452A63F1B9C380AD;
+			remoteInfo = Polumrak;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0E2A9C02E276049C3DAA433A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		15A27A832564F0750976C467 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
+		1830008945BFD08EC49E1DDF /* PresetButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresetButton.swift; sourceTree = "<group>"; };
+		2D641ADEA549A573EFCDB47B /* DimmingController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DimmingController.swift; sourceTree = "<group>"; };
+		3BBCD55E241C1117A0D6FB75 /* ScheduleGateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleGateTests.swift; sourceTree = "<group>"; };
+		45D66CBD12187799B67D95F4 /* NightSchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightSchedule.swift; sourceTree = "<group>"; };
+		585FE9A2438E0D683DB4F903 /* NightTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightTheme.swift; sourceTree = "<group>"; };
+		5A2446113C9FE5613266E4AB /* EmergencyHotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmergencyHotKey.swift; sourceTree = "<group>"; };
+		6772EE32A8838A8D7A56D8D3 /* Polumrak.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Polumrak.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		678D3BA21236FBC5C7BD3D08 /* NightScheduleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightScheduleTests.swift; sourceTree = "<group>"; };
+		6C81F0C53949A4D5F5518B9A /* ScheduleGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleGate.swift; sourceTree = "<group>"; };
+		85EBF56C1B66128D428ADA84 /* NightApertureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightApertureView.swift; sourceTree = "<group>"; };
+		86F458873267832B2D911241 /* DimmingCurve.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DimmingCurve.swift; sourceTree = "<group>"; };
+		8C7F2AB0C7897829820B1D10 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		982D9A7A7BFF9C0903657CB0 /* WhitePointController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhitePointController.swift; sourceTree = "<group>"; };
+		9F1BFF6AAAB2C91B3975657C /* PolumrakTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PolumrakTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B7408A195AA8E4586915733A /* DimmingCurveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DimmingCurveTests.swift; sourceTree = "<group>"; };
+		C43DC888DA1CF0BC1F7727C5 /* PolumrakApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolumrakApp.swift; sourceTree = "<group>"; };
+		D92DC60804D17611BC47124B /* LaunchAtLoginController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginController.swift; sourceTree = "<group>"; };
+		EF55E16A25D1DAC26632CDDA /* OverlayManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayManager.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1A5C7C2A63ED7B5A666BA364 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				2D641ADEA549A573EFCDB47B /* DimmingController.swift */,
+				86F458873267832B2D911241 /* DimmingCurve.swift */,
+				45D66CBD12187799B67D95F4 /* NightSchedule.swift */,
+				6C81F0C53949A4D5F5518B9A /* ScheduleGate.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		394AAA2B4C5809D36085A2D7 = {
+			isa = PBXGroup;
+			children = (
+				7F2869F30F993A29EF956C1E /* Polumrak */,
+				9E8F6BB95132E5CB62C027D6 /* PolumrakTests */,
+				63DBFB04FD2B363B69B819D0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		63DBFB04FD2B363B69B819D0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6772EE32A8838A8D7A56D8D3 /* Polumrak.app */,
+				9F1BFF6AAAB2C91B3975657C /* PolumrakTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		77B28EB310F2E620CC9EB06F /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				15A27A832564F0750976C467 /* MenuBarView.swift */,
+				85EBF56C1B66128D428ADA84 /* NightApertureView.swift */,
+				585FE9A2438E0D683DB4F903 /* NightTheme.swift */,
+				1830008945BFD08EC49E1DDF /* PresetButton.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		7F2869F30F993A29EF956C1E /* Polumrak */ = {
+			isa = PBXGroup;
+			children = (
+				0E2A9C02E276049C3DAA433A /* Assets.xcassets */,
+				F1B566E31474280A878F0A39 /* App */,
+				1A5C7C2A63ED7B5A666BA364 /* Models */,
+				DAC77F96E89D67604B7F9B43 /* Services */,
+				77B28EB310F2E620CC9EB06F /* UI */,
+			);
+			path = Polumrak;
+			sourceTree = "<group>";
+		};
+		9E8F6BB95132E5CB62C027D6 /* PolumrakTests */ = {
+			isa = PBXGroup;
+			children = (
+				B7408A195AA8E4586915733A /* DimmingCurveTests.swift */,
+				678D3BA21236FBC5C7BD3D08 /* NightScheduleTests.swift */,
+				3BBCD55E241C1117A0D6FB75 /* ScheduleGateTests.swift */,
+			);
+			path = PolumrakTests;
+			sourceTree = "<group>";
+		};
+		DAC77F96E89D67604B7F9B43 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				5A2446113C9FE5613266E4AB /* EmergencyHotKey.swift */,
+				D92DC60804D17611BC47124B /* LaunchAtLoginController.swift */,
+				EF55E16A25D1DAC26632CDDA /* OverlayManager.swift */,
+				982D9A7A7BFF9C0903657CB0 /* WhitePointController.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		F1B566E31474280A878F0A39 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				8C7F2AB0C7897829820B1D10 /* AppDelegate.swift */,
+				C43DC888DA1CF0BC1F7727C5 /* PolumrakApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		13D8B8CA452A63F1B9C380AD /* Polumrak */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 00B3B5D0609A1107C6BA3450 /* Build configuration list for PBXNativeTarget "Polumrak" */;
+			buildPhases = (
+				9EE04F21F0A0B4902F58E0F7 /* Sources */,
+				01BE3FD19D0C0636D88E9E00 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Polumrak;
+			packageProductDependencies = (
+			);
+			productName = Polumrak;
+			productReference = 6772EE32A8838A8D7A56D8D3 /* Polumrak.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BE961DB36ADCD463797B68C0 /* PolumrakTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F15DC136DA2C8C6E652D3696 /* Build configuration list for PBXNativeTarget "PolumrakTests" */;
+			buildPhases = (
+				91391153B266CAB169B0402D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0BE5E38FFAEAF25534E173C9 /* PBXTargetDependency */,
+			);
+			name = PolumrakTests;
+			packageProductDependencies = (
+			);
+			productName = PolumrakTests;
+			productReference = 9F1BFF6AAAB2C91B3975657C /* PolumrakTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6463EE8292638FEFEB8CFC3D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					13D8B8CA452A63F1B9C380AD = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = AB872AF0BD237CCF117113F4 /* Build configuration list for PBXProject "Polumrak" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 394AAA2B4C5809D36085A2D7;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 63DBFB04FD2B363B69B819D0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				13D8B8CA452A63F1B9C380AD /* Polumrak */,
+				BE961DB36ADCD463797B68C0 /* PolumrakTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		01BE3FD19D0C0636D88E9E00 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				82E4FE54D700FD4D44387721 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		91391153B266CAB169B0402D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E2011B76A39014AA3890A533 /* DimmingCurveTests.swift in Sources */,
+				FACA0CB737F25C376A2A4FCC /* NightScheduleTests.swift in Sources */,
+				D8CB40F4E773B9EEF5D65F84 /* ScheduleGateTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9EE04F21F0A0B4902F58E0F7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E2E73BA2A4F90BBF6772C64F /* AppDelegate.swift in Sources */,
+				368F366AC8F2554F381C6C8B /* DimmingController.swift in Sources */,
+				AADA4845CF54F8436ECAF0A6 /* DimmingCurve.swift in Sources */,
+				00E7F208B67D99E460877067 /* EmergencyHotKey.swift in Sources */,
+				072A454A4365C9E62ADA30AE /* LaunchAtLoginController.swift in Sources */,
+				796C76AC1946A064F8B5E80E /* MenuBarView.swift in Sources */,
+				09525D6996221EAAE01322F3 /* NightApertureView.swift in Sources */,
+				657CBA33B2719001949CE43A /* NightSchedule.swift in Sources */,
+				940C177824A95209D66CEA07 /* NightTheme.swift in Sources */,
+				6F9BA503AFF3EED3BDCD42A8 /* OverlayManager.swift in Sources */,
+				6B629C2D0F6C499CADD5FD21 /* PolumrakApp.swift in Sources */,
+				C952CB6A254B94AFCD8A3F40 /* PresetButton.swift in Sources */,
+				0C893E18CD10D66885B54AC5 /* ScheduleGate.swift in Sources */,
+				FBFB1F7E6290FEF45AC73DCF /* WhitePointController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0BE5E38FFAEAF25534E173C9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 13D8B8CA452A63F1B9C380AD /* Polumrak */;
+			targetProxy = A9ACB96C83A0E3A2E951C6AB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3C6AC9BD3CBEDAEC01031C76 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.polumrak.PolumrakTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Polumrak.app/Contents/MacOS/Polumrak";
+			};
+			name = Debug;
+		};
+		4CB62C93A2B5F72624461FA3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Polumrak/Resources/Polumrak.entitlements;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Polumrak/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.polumrak.Polumrak;
+				PRODUCT_NAME = Polumrak;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		7131F8D1EB627C1DB2E64E4B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Polumrak/Resources/Polumrak.entitlements;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Polumrak/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.polumrak.Polumrak;
+				PRODUCT_NAME = Polumrak;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		A110E6A57F9725679BF6950C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		A2435665F93B0CA3774B9ED5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.polumrak.PolumrakTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Polumrak.app/Contents/MacOS/Polumrak";
+			};
+			name = Release;
+		};
+		E3345F6CA69E90D53D596357 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		00B3B5D0609A1107C6BA3450 /* Build configuration list for PBXNativeTarget "Polumrak" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4CB62C93A2B5F72624461FA3 /* Debug */,
+				7131F8D1EB627C1DB2E64E4B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AB872AF0BD237CCF117113F4 /* Build configuration list for PBXProject "Polumrak" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E3345F6CA69E90D53D596357 /* Debug */,
+				A110E6A57F9725679BF6950C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F15DC136DA2C8C6E652D3696 /* Build configuration list for PBXNativeTarget "PolumrakTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3C6AC9BD3CBEDAEC01031C76 /* Debug */,
+				A2435665F93B0CA3774B9ED5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6463EE8292638FEFEB8CFC3D /* Project object */;
+}
