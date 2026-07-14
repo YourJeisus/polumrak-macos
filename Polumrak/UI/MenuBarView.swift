@@ -44,7 +44,7 @@ struct MenuBarView: View {
             VStack(alignment: .leading, spacing: NightTheme.unit * 2.5) {
                 HStack(spacing: NightTheme.unit * 2) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Сглаживать fullscreen")
+                        Text("Сглаживать переходы")
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(NightTheme.textPrimary)
                         Text(seamlessModeSubtitle)
@@ -71,7 +71,7 @@ struct MenuBarView: View {
 
                 if controller.seamlessModeEnabled {
                     Text(
-                        "Делит затемнение между защитным слоем и кривой дисплея: вспышка fullscreen становится слабее, а курсор может стать темнее. macOS иногда принимает кривую без видимого эффекта. Экспериментально — возможно влияние на HDR, True Tone и цветопередачу."
+                        "Делит затемнение между защитным слоем и кривой дисплея: вспышка при переходе в полный экран становится слабее, а курсор может стать темнее. macOS иногда принимает кривую без видимого эффекта. Экспериментально — возможно влияние на HDR, True Tone и цветопередачу."
                     )
                     .font(.system(size: 9.5, weight: .regular))
                     .foregroundStyle(
@@ -131,7 +131,7 @@ struct MenuBarView: View {
 
                     Spacer()
 
-                    Text(String(format: "−%.1f EV", controller.exposureStops))
+                    Text("−\(controller.exposureStops, specifier: "%.1f") ступ.")
                         .font(.system(size: 10, weight: .medium, design: .monospaced))
                         .monospacedDigit()
                         .foregroundStyle(NightTheme.amber)

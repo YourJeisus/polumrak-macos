@@ -1,36 +1,36 @@
-# Changelog
+# История изменений
 
-All notable changes to this project will be documented in this file.
+Здесь перечислены заметные изменения каждой версии «Полумрака».
 
-## [0.1.1] - 2026-07-14
+## [0.1.1] — 14 июля 2026 года
 
-### Fixed
+### Исправлено
 
-- Keep the dimming surface at the screen-saver window level so it remains composited above full-screen Spaces.
-- Preserve readable menu bar controls while using the higher transition-safe overlay level.
-- Prevent a second app copy from independently applying display curves.
-- Restore only Polumrak-owned display curves on the next launch if the app was interrupted, without overwriting a newer curve from another service.
+- Затемняющий слой удерживается на системном уровне заставки и остаётся поверх полноэкранных рабочих столов.
+- Элементы управления в строке меню остаются читаемыми при использовании более высокого уровня затемняющего слоя.
+- Второй экземпляр приложения больше не может независимо изменять цветовые кривые дисплеев.
+- После прерванного запуска восстанавливаются только кривые, принадлежащие «Полумраку»; более новые изменения других приложений не перезаписываются.
 
-### Added
+### Добавлено
 
-- Add an optional experimental “Smooth fullscreen” mode that splits attenuation between a safety overlay and up to 55% display-curve reduction, reducing full-screen flashes and potentially dimming the hardware cursor.
-- Fall back to the regular overlay automatically when a display rejects the transfer curve.
+- Экспериментальный режим «Сглаживать переходы». Он делит затемнение между защитным слоем и снижением цветовой кривой дисплея не более чем на 55%, уменьшая вспышки при полноэкранных переходах и потенциально затемняя аппаратный курсор.
+- Если дисплей отклоняет цветовую кривую, приложение автоматически возвращается к обычному затемняющему слою.
 
-## [0.1.0] - 2026-07-14
+## [0.1.0] — 14 июля 2026 года
 
-> Distribution note: the attached beta is ad hoc signed and not notarized by Apple. Building from source is the safest option. Gatekeeper may require the standard “Open Anyway” flow for the prebuilt archive.
+> Примечание: приложенная бета-сборка подписана ad hoc и не нотариализована Apple. Самый безопасный вариант — собрать приложение из исходников. При первом запуске Gatekeeper может потребовать нажать «Всё равно открыть».
 
-### Added
+### Добавлено
 
-- Menu bar controls for below-minimum software dimming.
-- Logarithmic five-stop dimming curve with a non-black safety limit.
-- Multi-display, Spaces, and full-screen support.
-- Reading, Night, and Deep presets.
-- Overnight scheduling and launch at login.
-- Global `⌃⌥⌘0` emergency disable shortcut.
-- Experimental white-point reduction with transactional restoration.
-- Universal Apple silicon and Intel Release build.
-- Unit and regression tests for dimming, schedules, safety pauses, and control normalization.
+- Управление дополнительным затемнением из строки меню.
+- Логарифмическая кривая на пять ступеней с безопасным ограничением, не позволяющим сделать экран полностью чёрным.
+- Поддержка нескольких дисплеев, рабочих столов и полноэкранных приложений.
+- Режимы «Чтение», «Ночь» и «Глубоко».
+- Ночное расписание и запуск при входе в macOS.
+- Глобальное аварийное отключение сочетанием `⌃⌥⌘0`.
+- Экспериментальное приглушение белого с безопасным восстановлением цветовой кривой.
+- Универсальная сборка для Mac с Apple silicon и Intel.
+- Модульные и регрессионные тесты затемнения, расписания, защитных пауз и нормализации элементов управления.
 
 [0.1.0]: https://github.com/YourJeisus/polumrak-macos/releases/tag/v0.1.0
 [0.1.1]: https://github.com/YourJeisus/polumrak-macos/releases/tag/v0.1.1
