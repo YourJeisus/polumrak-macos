@@ -5,8 +5,10 @@ import CoreGraphics
 final class OverlayManager {
     private var windows: [CGDirectDisplayID: OverlayPanel] = [:]
     private var currentAlpha = 0.0
+    private var controlsPresented = false
     private var screenObserver: NSObjectProtocol?
     private var wakeObserver: NSObjectProtocol?
+    private var applicationResignObserver: NSObjectProtocol?
 
     var onDisplayEnvironmentChanged: (() -> Void)?
 
@@ -35,6 +37,16 @@ final class OverlayManager {
             }
         }
 
+        applicationResignObserver = NotificationCenter.default.addObserver(
+            forName: NSApplication.didResignActiveNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.setControlsPresented(false)
+            }
+        }
+
         rebuildWindows()
     }
 
@@ -47,12 +59,17 @@ final class OverlayManager {
             NSWorkspace.shared.notificationCenter.removeObserver(wakeObserver)
             self.wakeObserver = nil
         }
+        if let applicationResignObserver {
+            NotificationCenter.default.removeObserver(applicationResignObserver)
+            self.applicationResignObserver = nil
+        }
         for window in windows.values {
             window.orderOut(nil)
             window.close()
         }
         windows.removeAll()
         currentAlpha = 0.0
+        controlsPresented = false
     }
 
     func setOverlayAlpha(_ alpha: Double) {
@@ -85,13 +102,21 @@ final class OverlayManager {
             guard let displayID = Self.displayID(for: screen) else { continue }
 
             if let window = windows[displayID] {
-                window.setFrame(screen.frame, display: true, animate: false)
+                window.updateFrame(screen.frame)
                 window.setDimmingAlpha(currentAlpha)
             } else {
                 let window = OverlayPanel(screen: screen)
                 windows[displayID] = window
+                window.setControlsPresented(controlsPresented)
                 window.setDimmingAlpha(currentAlpha)
             }
+        }
+    }
+
+    func setControlsPresented(_ isPresented: Bool) {
+        controlsPresented = isPresented
+        for window in windows.values {
+            window.setControlsPresented(isPresented)
         }
     }
 
@@ -101,8 +126,27 @@ final class OverlayManager {
     }
 }
 
+enum OverlayWindowConfiguration {
+    // The screen-saver level keeps this accessory panel composited above
+    // other apps' full-screen Spaces on current macOS releases.
+    static let transitionLevel = NSWindow.Level.screenSaver
+    // Keep Polumrak's controls readable whenever its menu bar window is active.
+    static let controlsPresentedLevel = NSWindow.Level(
+        rawValue: NSWindow.Level.mainMenu.rawValue - 1
+    )
+
+    static let collectionBehavior: NSWindow.CollectionBehavior = [
+        .canJoinAllSpaces,
+        .canJoinAllApplications,
+        .fullScreenAuxiliary,
+        .fullScreenDisallowsTiling,
+        .stationary,
+        .ignoresCycle
+    ]
+}
+
 private final class OverlayPanel: NSPanel {
-    private let dimmingView = DimmingOverlayView(frame: .zero)
+    private let dimmingView = NSView(frame: .zero)
 
     init(screen: NSScreen) {
         super.init(
@@ -113,15 +157,9 @@ private final class OverlayPanel: NSPanel {
         )
 
         setFrame(screen.frame, display: false)
-        level = .statusBar
-        collectionBehavior = [
-            .canJoinAllSpaces,
-            .canJoinAllApplications,
-            .fullScreenAuxiliary,
-            .fullScreenDisallowsTiling,
-            .stationary,
-            .ignoresCycle
-        ]
+        level = OverlayWindowConfiguration.transitionLevel
+        collectionBehavior = OverlayWindowConfiguration.collectionBehavior
+        isFloatingPanel = true
         ignoresMouseEvents = true
         acceptsMouseMovedEvents = false
         isOpaque = false
@@ -141,33 +179,45 @@ private final class OverlayPanel: NSPanel {
 
         dimmingView.autoresizingMask = [.width, .height]
         dimmingView.frame = NSRect(origin: .zero, size: screen.frame.size)
+        dimmingView.wantsLayer = true
+        dimmingView.layer?.backgroundColor = NSColor.black.cgColor
+        dimmingView.layer?.isOpaque = true
         contentView = dimmingView
+        alphaValue = 0.0
     }
 
     override var canBecomeKey: Bool { false }
     override var canBecomeMain: Bool { false }
 
     func setDimmingAlpha(_ alpha: Double) {
-        dimmingView.dimmingAlpha = CGFloat(alpha)
+        alphaValue = CGFloat(min(max(alpha, 0.0), 0.975))
 
         if alpha > 0.0001, !isVisible {
-            orderFrontRegardless()
+            ensureVisible()
         } else if alpha <= 0.0001, isVisible {
             orderOut(nil)
         }
     }
-}
 
-private final class DimmingOverlayView: NSView {
-    var dimmingAlpha: CGFloat = 0.0 {
-        didSet { needsDisplay = true }
+    func updateFrame(_ frame: NSRect) {
+        guard self.frame != frame else { return }
+        setFrame(frame, display: false, animate: false)
     }
 
-    override var isOpaque: Bool { false }
+    func setControlsPresented(_ isPresented: Bool) {
+        let targetLevel = isPresented
+            ? OverlayWindowConfiguration.controlsPresentedLevel
+            : OverlayWindowConfiguration.transitionLevel
+        guard level != targetLevel else { return }
 
-    override func draw(_ dirtyRect: NSRect) {
-        super.draw(dirtyRect)
-        NSColor(calibratedWhite: 0.0, alpha: dimmingAlpha).setFill()
-        dirtyRect.fill()
+        level = targetLevel
+        if !isPresented, alphaValue > 0.0001 {
+            ensureVisible()
+        }
+    }
+
+    func ensureVisible() {
+        contentView?.displayIfNeeded()
+        orderFrontRegardless()
     }
 }

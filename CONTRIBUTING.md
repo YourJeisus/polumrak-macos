@@ -1,22 +1,22 @@
-# Contributing
+# Участие в разработке
 
-Thanks for helping improve Polumrak.
+Спасибо, что помогаете улучшать «Полумрак».
 
-## Development setup
+## Подготовка среды
 
-- macOS 13 or newer
-- Xcode 26 (known-good: Xcode 26.6)
-- XcodeGen 2.45.3 only when regenerating the project
+- macOS 13 или новее;
+- Xcode 26 (проверено на Xcode 26.6);
+- XcodeGen 2.45.3 — только если требуется заново создать проект.
 
-The generated `Polumrak.xcodeproj` is committed, so XcodeGen is not required for normal development.
+Готовый `Polumrak.xcodeproj` уже находится в репозитории, поэтому для обычной разработки XcodeGen не нужен.
 
-## Before opening a pull request
+## Перед созданием запроса на слияние
 
-1. Keep the app safe to disable at all times. The global `⌃⌥⌘0` emergency shortcut must continue to work.
-2. Avoid private Apple APIs.
-3. Preserve external ColorSync, Night Shift, and third-party display changes.
-4. Add or update tests for behavior changes.
-5. Run:
+1. Приложение всегда должно оставаться безопасным для отключения. Глобальное сочетание `⌃⌥⌘0` обязано продолжать работать.
+2. Не используйте закрытые API Apple.
+3. Не перезаписывайте изменения ColorSync, Night Shift и сторонних приложений для управления дисплеем.
+4. Добавляйте или обновляйте тесты при изменении поведения.
+5. Выполните проверку:
 
 ```sh
 xcodebuild test \
@@ -26,10 +26,10 @@ xcodebuild test \
   CODE_SIGNING_ALLOWED=NO
 ```
 
-If `project.yml` changes, regenerate the project with `xcodegen generate` and commit both files.
+Если изменился `project.yml`, заново создайте проект командой `xcodegen generate` и зафиксируйте оба файла.
 
-## Pull requests
+## Запросы на слияние
 
-Keep pull requests focused. Describe the user-visible effect, safety implications, tested macOS version, and connected display setup when relevant.
+Старайтесь посвящать один запрос на слияние одному изменению. Опишите видимый для пользователя результат, влияние на безопасность, проверенную версию macOS и конфигурацию подключённых дисплеев, если это важно.
 
-By contributing, you agree that your contribution is licensed under the MIT License.
+Отправляя изменение, вы соглашаетесь распространять свой вклад по лицензии MIT.

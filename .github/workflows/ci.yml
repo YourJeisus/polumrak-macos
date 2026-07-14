@@ -1,4 +1,4 @@
-name: CI
+name: Проверка
 
 on:
   push:
@@ -14,17 +14,18 @@ concurrency:
 
 jobs:
   test-and-build:
+    name: Тесты и универсальная сборка
     runs-on: macos-26
     timeout-minutes: 20
 
     steps:
-      - name: Check out repository
+      - name: Загрузить репозиторий
         uses: actions/checkout@v7
 
-      - name: Show toolchain
+      - name: Показать версию инструментов
         run: xcodebuild -version
 
-      - name: Run tests
+      - name: Запустить тесты
         run: |
           xcodebuild test \
             -project Polumrak.xcodeproj \
@@ -32,7 +33,7 @@ jobs:
             -destination 'platform=macOS' \
             CODE_SIGNING_ALLOWED=NO
 
-      - name: Build universal Release binary
+      - name: Собрать универсальную версию
         run: |
           xcodebuild build \
             -project Polumrak.xcodeproj \
@@ -44,10 +45,10 @@ jobs:
             ONLY_ACTIVE_ARCH=NO \
             CODE_SIGNING_ALLOWED=NO
 
-      - name: Verify architectures
+      - name: Проверить архитектуры
         run: |
           BINARY="$RUNNER_TEMP/PolumrakDerivedData/Build/Products/Release/Polumrak.app/Contents/MacOS/Polumrak"
           ARCHS="$(lipo -archs "$BINARY")"
-          echo "Architectures: $ARCHS"
+          echo "Архитектуры: $ARCHS"
           [[ "$ARCHS" == *arm64* ]]
           [[ "$ARCHS" == *x86_64* ]]

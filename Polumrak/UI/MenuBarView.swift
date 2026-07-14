@@ -19,6 +19,7 @@ struct MenuBarView: View {
                     )
 
                     primaryControls
+                    seamlessControls
                     whitePointControls
                     automationControls
                     safetyControls
@@ -30,7 +31,57 @@ struct MenuBarView: View {
         .frame(width: 352, height: 610)
         .preferredColorScheme(.dark)
         .onAppear {
+            controller.setControlsPresented(true)
             controller.launchAtLogin.refresh()
+        }
+        .onDisappear {
+            controller.setControlsPresented(false)
+        }
+    }
+
+    private var seamlessControls: some View {
+        NightSection {
+            VStack(alignment: .leading, spacing: NightTheme.unit * 2.5) {
+                HStack(spacing: NightTheme.unit * 2) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Сглаживать переходы")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(NightTheme.textPrimary)
+                        Text(seamlessModeSubtitle)
+                            .font(.system(size: 9.5, weight: .medium))
+                            .foregroundStyle(
+                                controller.seamlessModeStatus == .fallback
+                                    ? NightTheme.ember
+                                    : NightTheme.textTertiary
+                            )
+                    }
+
+                    Spacer()
+
+                    Toggle("", isOn: $controller.seamlessModeEnabled)
+                        .labelsHidden()
+                        .toggleStyle(.switch)
+                        .tint(NightTheme.amber)
+                        .accessibilityLabel("Плавное затемнение в полноэкранном режиме")
+                        .accessibilityValue(seamlessModeAccessibilityValue)
+                        .accessibilityHint(
+                            "Экспериментально переносит часть затемнения в цветовую кривую дисплея"
+                        )
+                }
+
+                if controller.seamlessModeEnabled {
+                    Text(
+                        "Делит затемнение между защитным слоем и кривой дисплея: вспышка при переходе в полный экран становится слабее, а курсор может стать темнее. macOS иногда принимает кривую без видимого эффекта. Экспериментально — возможно влияние на HDR, True Tone и цветопередачу."
+                    )
+                    .font(.system(size: 9.5, weight: .regular))
+                    .foregroundStyle(
+                        controller.seamlessModeStatus == .fallback
+                            ? NightTheme.ember
+                            : NightTheme.textTertiary
+                    )
+                    .fixedSize(horizontal: false, vertical: true)
+                }
+            }
         }
     }
 
@@ -80,7 +131,7 @@ struct MenuBarView: View {
 
                     Spacer()
 
-                    Text(String(format: "−%.1f EV", controller.exposureStops))
+                    Text("−\(controller.exposureStops, specifier: "%.1f") ступ.")
                         .font(.system(size: 10, weight: .medium, design: .monospaced))
                         .monospacedDigit()
                         .foregroundStyle(NightTheme.amber)
@@ -298,6 +349,40 @@ struct MenuBarView: View {
         controller.scheduleEnabled
             ? "\(formatted(minutes: controller.scheduleStartMinutes))–\(formatted(minutes: controller.scheduleEndMinutes))"
             : "по расписанию, без геолокации"
+    }
+
+    private var seamlessModeSubtitle: String {
+        guard controller.seamlessModeEnabled else {
+            return "экспериментально · выключено"
+        }
+        guard controller.isEnabled else {
+            return "готово · включится вместе с Полумраком"
+        }
+
+        switch controller.seamlessModeStatus {
+        case .inactive:
+            return "подготовка кривой дисплея"
+        case .applied:
+            return "активно · гибридное затемнение"
+        case .fallback:
+            return "недоступно · используется обычный слой"
+        }
+    }
+
+    private var seamlessModeAccessibilityValue: String {
+        guard controller.seamlessModeEnabled else { return "Выключено" }
+        guard controller.isEnabled else {
+            return "Включено, ожидает включения Полумрака"
+        }
+
+        switch controller.seamlessModeStatus {
+        case .inactive:
+            return "Включено, подготавливается"
+        case .applied:
+            return "Включено, активно"
+        case .fallback:
+            return "Включено, недоступно, используется обычное затемнение"
+        }
     }
 
     private var whitePointHint: String {

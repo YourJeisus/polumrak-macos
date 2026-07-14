@@ -1,4 +1,5 @@
 import XCTest
+import AppKit
 @testable import Polumrak
 
 final class DimmingCurveTests: XCTestCase {
@@ -48,6 +49,31 @@ final class DimmingCurveTests: XCTestCase {
     }
 }
 
+final class OverlayWindowConfigurationTests: XCTestCase {
+    func testOverlayUsesPersistentAllSpacesConfiguration() {
+        XCTAssertEqual(
+            OverlayWindowConfiguration.transitionLevel.rawValue,
+            NSWindow.Level.screenSaver.rawValue
+        )
+        XCTAssertEqual(
+            OverlayWindowConfiguration.controlsPresentedLevel.rawValue,
+            NSWindow.Level.mainMenu.rawValue - 1
+        )
+        XCTAssertLessThan(
+            OverlayWindowConfiguration.controlsPresentedLevel.rawValue,
+            NSWindow.Level.mainMenu.rawValue
+        )
+
+        let behavior = OverlayWindowConfiguration.collectionBehavior
+        XCTAssertTrue(behavior.contains(.canJoinAllSpaces))
+        XCTAssertTrue(behavior.contains(.canJoinAllApplications))
+        XCTAssertTrue(behavior.contains(.fullScreenAuxiliary))
+        XCTAssertTrue(behavior.contains(.fullScreenDisallowsTiling))
+        XCTAssertTrue(behavior.contains(.stationary))
+        XCTAssertTrue(behavior.contains(.ignoresCycle))
+    }
+}
+
 @MainActor
 final class DimmingControllerRegressionTests: XCTestCase {
     func testWhitePointToggleAndOtherNormalizedSettersDoNotRecurse() {
@@ -94,6 +120,10 @@ final class DimmingControllerRegressionTests: XCTestCase {
             0.05,
             accuracy: 0.000_001
         )
+
+        controller.seamlessModeEnabled = true
+        XCTAssertTrue(controller.seamlessModeEnabled)
+        XCTAssertTrue(defaults.bool(forKey: "dimming.seamlessModeEnabled"))
 
         defaults.set(0.73, forKey: "dimming.level")
         controller.dimmingLevel = .nan

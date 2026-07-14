@@ -1,56 +1,106 @@
 <p align="center">
-  <img src="Design/AppIcon.svg" width="128" height="128" alt="Polumrak app icon">
+  <img src="Design/AppIcon.svg" width="128" height="128" alt="Иконка приложения «Полумрак»">
 </p>
 
-<h1 align="center">Polumrak</h1>
+<h1 align="center">Полумрак</h1>
 
 <p align="center">
-  A native macOS menu bar utility that visually dims displays below the hardware minimum.
+  Нативное приложение для macOS, которое визуально затемняет экран ниже аппаратного минимума.
 </p>
 
 <p align="center">
-  <a href="README.ru.md">Русский</a> ·
-  <a href="https://github.com/YourJeisus/polumrak-macos/releases">Releases</a> ·
-  <a href="LICENSE">MIT License</a>
+  <a href="https://github.com/YourJeisus/polumrak-macos/releases"><strong>Скачать приложение</strong></a> ·
+  <a href="CHANGELOG.md">История изменений</a> ·
+  <a href="LICENSE">Лицензия MIT</a>
 </p>
 
-[![CI](https://github.com/YourJeisus/polumrak-macos/actions/workflows/ci.yml/badge.svg)](https://github.com/YourJeisus/polumrak-macos/actions/workflows/ci.yml)
+[![Проверка сборки](https://github.com/YourJeisus/polumrak-macos/actions/workflows/ci.yml/badge.svg)](https://github.com/YourJeisus/polumrak-macos/actions/workflows/ci.yml)
 ![macOS 13+](https://img.shields.io/badge/macOS-13%2B-2d2a26)
 ![Swift 6](https://img.shields.io/badge/Swift-6-f0944d)
-[![MIT License](https://img.shields.io/badge/license-MIT-c98955)](LICENSE)
+[![Лицензия MIT](https://img.shields.io/badge/лицензия-MIT-c98955)](LICENSE)
 
-## Features
+## Возможности
 
-> The interface is currently in Russian. Localization contributions are welcome.
+- дополнительное затемнение от 100% до 3,1% оставшегося света;
+- работа со всеми подключёнными дисплеями и рабочими столами, а также сглаживание полноэкранных переходов;
+- готовые режимы «Чтение», «Ночь» и «Глубоко»;
+- расписание, в том числе для интервалов через полночь;
+- автоматический запуск при входе в macOS;
+- глобальное аварийное отключение сочетанием `⌃⌥⌘0`;
+- экспериментальное приглушение белых областей;
+- экспериментальное сглаживание переходов в полноэкранный режим;
+- отсутствие аналитики, рекламы и сетевых запросов.
 
-- logarithmic software dimming from 100% down to 3.1% remaining light;
-- all connected displays, Spaces, and full-screen apps;
-- Reading, Night, and Deep presets;
-- schedules that work across midnight;
-- native launch-at-login support;
-- global `⌃⌥⌘0` emergency disable shortcut;
-- experimental white-point reduction through public display transfer APIs;
-- no analytics, advertising, or network requests.
+## Скачать и установить
 
-## Install
+1. Откройте страницу [«Релизы»](https://github.com/YourJeisus/polumrak-macos/releases) и скачайте ZIP-архив последней версии.
+2. Дважды нажмите на архив, чтобы распаковать его.
+3. Перенесите `Polumrak.app` в папку «Программы».
+4. Откройте «Полумрак». Значок луны появится в строке меню macOS рядом с часами.
 
-### Prebuilt beta
+ZIP нужен только для передачи приложения через GitHub. Внутри находится обычный `Polumrak.app`: после распаковки архив больше не нужен.
 
-Download the ZIP from [GitHub Releases](https://github.com/YourJeisus/polumrak-macos/releases), extract it, and move `Polumrak.app` to Applications.
+### Если macOS не открывает приложение
 
-The current beta is ad hoc signed and not yet notarized by Apple. Gatekeeper may block its first launch. Building from source is the safest option. If you trust this repository and choose to run the beta, use the standard macOS “System Settings → Privacy & Security → Open Anyway” flow documented by [Apple Support](https://support.apple.com/guide/mac-help/mh40616/mac).
+Готовая бета-версия пока не нотариализована Apple, поэтому при первом запуске macOS может сообщить, что не удалось проверить разработчика или приложение на наличие вредоносного ПО.
 
-A warning-free downloadable build requires an Apple Developer ID certificate and notarization.
+Если вы скачали архив именно из этого репозитория и доверяете ему:
 
-### Build from source
+1. Сначала один раз попробуйте открыть `Polumrak.app`, затем закройте предупреждение.
+2. Откройте меню Apple → «Системные настройки» → «Конфиденциальность и безопасность».
+3. Прокрутите страницу до раздела «Безопасность», найдите сообщение о заблокированном «Полумраке» и нажмите «Открыть».
+4. В следующем предупреждении нажмите «Всё равно открыть».
+5. Введите пароль входа в macOS и нажмите «ОК».
 
-Requirements:
+После этого macOS сохранит приложение как исключение, и следующие запуски будут обычными. Кнопка разрешения появляется только после неудачной попытки запуска и доступна примерно в течение часа. Подробности есть в [официальной инструкции Apple](https://support.apple.com/ru-ru/guide/mac-help/mh40617/mac).
 
-- macOS 13 or newer;
-- Xcode 26 (known-good: Xcode 26.6);
-- XcodeGen 2.45.3 only when regenerating the project.
+Не отключайте Gatekeeper целиком и не используйте случайные команды из интернета. В каждом релизе указан SHA-256 архива, по которому можно проверить загруженный файл.
 
-Open `Polumrak.xcodeproj` in Xcode and run the `Polumrak` scheme, or run:
+Если macOS сообщает, что приложение повреждено или может навредить компьютеру, не обходите это предупреждение: удалите файл, скачайте его заново с официальной страницы релиза и сверьте SHA-256.
+
+## Как пользоваться
+
+1. Нажмите значок луны в строке меню.
+2. Включите верхний переключатель.
+3. Выберите готовый режим или настройте затемнение ползунком.
+4. При необходимости включите расписание, запуск при входе и дополнительные экспериментальные функции.
+
+Если экран стал слишком тёмным или управление перестало быть доступно, нажмите `⌃⌥⌘0` — затемнение немедленно отключится.
+
+### Экспериментальные функции
+
+«Приглушить белое» уменьшает интенсивность ярких областей через публичную цветовую кривую дисплея.
+
+«Сглаживать переходы» делит затемнение между цветовой кривой дисплея и ненулевым защитным слоем. Это уменьшает светлую вспышку при переходе между полноэкранными рабочими столами и на некоторых моделях Mac также делает курсор темнее. Если дисплей не применяет цветовую кривую, приложение автоматически сохраняет безопасное затемнение обычным способом.
+
+## Как это работает
+
+Основной режим создаёт на каждом дисплее прозрачный слой, который не перехватывает мышь и клавиатуру. Яркость регулируется логарифмической кривой до пяти ступеней экспозиции. Минимум ограничен 3,1% оставшегося света, поэтому приложение не может сделать экран полностью чёрным.
+
+Изменения цветовой кривой применяются транзакционно и восстанавливаются при выключении функции, смене дисплеев, завершении приложения и после прерванного предыдущего запуска. Одновременно цветовой кривой может управлять только один экземпляр «Полумрака».
+
+## Ограничения
+
+- Затемнение программное и не меняет физическую яркость подсветки.
+- Фильтр может быть виден в снимках и записи экрана.
+- Экран входа и другие защищённые окна macOS не затемняются.
+- macOS может рисовать указатель отдельным аппаратным слоем, поэтому затемнение курсора зависит от дисплея и не гарантируется.
+- На некоторых новых Mac под macOS 26 система принимает цветовую кривую, но визуально её не применяет. Обычное затемнение от этого не зависит.
+- Night Shift, True Tone, ColorSync, HDR и другие средства коррекции дисплея могут влиять на экспериментальные функции.
+
+## Приватность
+
+«Полумрак» не использует сеть, не содержит аналитики и ничего не отправляет разработчику. Настройки хранятся локально в `UserDefaults`. Приложение работает в App Sandbox.
+
+## Сборка из исходников
+
+Требования:
+
+- macOS 13 или новее;
+- Xcode 26 (проверено на Xcode 26.6);
+- XcodeGen 2.45.3 — только если требуется заново создать `.xcodeproj`.
+
+Откройте `Polumrak.xcodeproj` в Xcode и запустите схему `Polumrak` либо выполните:
 
 ```sh
 xcodebuild test \
@@ -60,7 +110,7 @@ xcodebuild test \
   CODE_SIGNING_ALLOWED=NO
 ```
 
-Create a local ad hoc Release build:
+Локальная сборка для выпуска:
 
 ```sh
 xcodebuild build \
@@ -75,26 +125,8 @@ xcodebuild build \
   DEVELOPMENT_TEAM=
 ```
 
-## How it works
+## Участие в разработке
 
-The primary mode creates one transparent, input-pass-through window above each display. A logarithmic five-stop exposure curve limits the minimum to 3.1% remaining light, so the app cannot create a fully black screen.
+Правила находятся в [CONTRIBUTING.md](CONTRIBUTING.md). О найденных уязвимостях сообщайте по инструкции из [SECURITY.md](SECURITY.md).
 
-Experimental white-point reduction uses public Core Graphics display transfer APIs. Changes are applied transactionally and restored on disable, display changes, and app termination.
-
-## Limitations
-
-- Dimming is software-based; it does not change the physical backlight.
-- The filter may appear in screenshots and screen recordings.
-- Login and other protected macOS surfaces are not dimmed.
-- On some newer Macs running macOS 26, the system accepts a display transfer curve without producing a visible change. Primary dimming is unaffected.
-- Night Shift, True Tone, ColorSync, and other display utilities may interact with experimental white-point reduction.
-
-## Privacy
-
-Polumrak does not use the network, include analytics, or send data to the developer. Preferences remain local in `UserDefaults`. The app runs in App Sandbox.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md). Please follow [SECURITY.md](SECURITY.md) when reporting vulnerabilities.
-
-The source code and original project artwork are available under the [MIT License](LICENSE).
+Исходный код и оригинальная графика проекта распространяются по [лицензии MIT](LICENSE).

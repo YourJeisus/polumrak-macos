@@ -1,18 +1,18 @@
-# Security Policy
+# Политика безопасности
 
-## Supported version
+## Поддерживаемая версия
 
-Security fixes currently target the latest release and the `main` branch.
+Исправления безопасности выпускаются для последней версии и основной ветки `main`.
 
-## Reporting a vulnerability
+## Как сообщить об уязвимости
 
-Please do not open a public issue for a vulnerability that could place users at risk.
+Не создавайте публичное обращение, если уязвимость может подвергнуть пользователей риску.
 
-Use GitHub Private Vulnerability Reporting for this repository when available. Include:
+Используйте закрытую форму GitHub для сообщения об уязвимостях (Private Vulnerability Reporting), если она доступна. Укажите:
 
-- affected version and macOS version;
-- reproduction steps;
-- expected and observed behavior;
-- whether the display, input, ColorSync state, or launch-at-login state can be left unsafe.
+- версию «Полумрака» и macOS;
+- шаги для воспроизведения;
+- ожидаемое и фактическое поведение;
+- могут ли дисплей, ввод, состояние ColorSync или запуск при входе остаться в небезопасном состоянии.
 
-Never include passwords, signing certificates, Apple credentials, or other secrets in a report.
+Никогда не прикладывайте пароли, сертификаты подписи, учётные данные Apple и другие секреты.

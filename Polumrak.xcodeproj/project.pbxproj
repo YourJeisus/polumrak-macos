@@ -17,6 +17,9 @@
 		6F9BA503AFF3EED3BDCD42A8 /* OverlayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF55E16A25D1DAC26632CDDA /* OverlayManager.swift */; };
 		796C76AC1946A064F8B5E80E /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15A27A832564F0750976C467 /* MenuBarView.swift */; };
 		82E4FE54D700FD4D44387721 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0E2A9C02E276049C3DAA433A /* Assets.xcassets */; };
+		83C5D33D2E017248E767962E /* DimmingPlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 241C37379586E7F46483E187 /* DimmingPlanTests.swift */; };
+		86A6929A2C4D625B52617460 /* DimmingPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F4C852F2116C1CCA741095 /* DimmingPlan.swift */; };
+		875096D1EFEE78DAE4E52301 /* AppInstanceLock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0070E852E0322D5674E73F99 /* AppInstanceLock.swift */; };
 		940C177824A95209D66CEA07 /* NightTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 585FE9A2438E0D683DB4F903 /* NightTheme.swift */; };
 		AADA4845CF54F8436ECAF0A6 /* DimmingCurve.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86F458873267832B2D911241 /* DimmingCurve.swift */; };
 		C952CB6A254B94AFCD8A3F40 /* PresetButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1830008945BFD08EC49E1DDF /* PresetButton.swift */; };
@@ -38,9 +41,11 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0070E852E0322D5674E73F99 /* AppInstanceLock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInstanceLock.swift; sourceTree = "<group>"; };
 		0E2A9C02E276049C3DAA433A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		15A27A832564F0750976C467 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
 		1830008945BFD08EC49E1DDF /* PresetButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresetButton.swift; sourceTree = "<group>"; };
+		241C37379586E7F46483E187 /* DimmingPlanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DimmingPlanTests.swift; sourceTree = "<group>"; };
 		2D641ADEA549A573EFCDB47B /* DimmingController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DimmingController.swift; sourceTree = "<group>"; };
 		3BBCD55E241C1117A0D6FB75 /* ScheduleGateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleGateTests.swift; sourceTree = "<group>"; };
 		45D66CBD12187799B67D95F4 /* NightSchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightSchedule.swift; sourceTree = "<group>"; };
@@ -53,6 +58,7 @@
 		86F458873267832B2D911241 /* DimmingCurve.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DimmingCurve.swift; sourceTree = "<group>"; };
 		8C7F2AB0C7897829820B1D10 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		982D9A7A7BFF9C0903657CB0 /* WhitePointController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhitePointController.swift; sourceTree = "<group>"; };
+		98F4C852F2116C1CCA741095 /* DimmingPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DimmingPlan.swift; sourceTree = "<group>"; };
 		9F1BFF6AAAB2C91B3975657C /* PolumrakTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PolumrakTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B7408A195AA8E4586915733A /* DimmingCurveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DimmingCurveTests.swift; sourceTree = "<group>"; };
 		C43DC888DA1CF0BC1F7727C5 /* PolumrakApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolumrakApp.swift; sourceTree = "<group>"; };
@@ -66,6 +72,7 @@
 			children = (
 				2D641ADEA549A573EFCDB47B /* DimmingController.swift */,
 				86F458873267832B2D911241 /* DimmingCurve.swift */,
+				98F4C852F2116C1CCA741095 /* DimmingPlan.swift */,
 				45D66CBD12187799B67D95F4 /* NightSchedule.swift */,
 				6C81F0C53949A4D5F5518B9A /* ScheduleGate.swift */,
 			);
@@ -117,6 +124,7 @@
 			isa = PBXGroup;
 			children = (
 				B7408A195AA8E4586915733A /* DimmingCurveTests.swift */,
+				241C37379586E7F46483E187 /* DimmingPlanTests.swift */,
 				678D3BA21236FBC5C7BD3D08 /* NightScheduleTests.swift */,
 				3BBCD55E241C1117A0D6FB75 /* ScheduleGateTests.swift */,
 			);
@@ -138,6 +146,7 @@
 			isa = PBXGroup;
 			children = (
 				8C7F2AB0C7897829820B1D10 /* AppDelegate.swift */,
+				0070E852E0322D5674E73F99 /* AppInstanceLock.swift */,
 				C43DC888DA1CF0BC1F7727C5 /* PolumrakApp.swift */,
 			);
 			path = App;
@@ -233,6 +242,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E2011B76A39014AA3890A533 /* DimmingCurveTests.swift in Sources */,
+				83C5D33D2E017248E767962E /* DimmingPlanTests.swift in Sources */,
 				FACA0CB737F25C376A2A4FCC /* NightScheduleTests.swift in Sources */,
 				D8CB40F4E773B9EEF5D65F84 /* ScheduleGateTests.swift in Sources */,
 			);
@@ -243,8 +253,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				E2E73BA2A4F90BBF6772C64F /* AppDelegate.swift in Sources */,
+				875096D1EFEE78DAE4E52301 /* AppInstanceLock.swift in Sources */,
 				368F366AC8F2554F381C6C8B /* DimmingController.swift in Sources */,
 				AADA4845CF54F8436ECAF0A6 /* DimmingCurve.swift in Sources */,
+				86A6929A2C4D625B52617460 /* DimmingPlan.swift in Sources */,
 				00E7F208B67D99E460877067 /* EmergencyHotKey.swift in Sources */,
 				072A454A4365C9E62ADA30AE /* LaunchAtLoginController.swift in Sources */,
 				796C76AC1946A064F8B5E80E /* MenuBarView.swift in Sources */,
@@ -295,7 +307,7 @@
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Polumrak/Resources/Info.plist;
@@ -303,7 +315,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = app.polumrak.Polumrak;
 				PRODUCT_NAME = Polumrak;
 				SDKROOT = macosx;
@@ -318,7 +330,7 @@
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Polumrak/Resources/Info.plist;
@@ -326,7 +338,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = app.polumrak.Polumrak;
 				PRODUCT_NAME = Polumrak;
 				SDKROOT = macosx;

@@ -4,7 +4,17 @@ import SwiftUI
 @MainActor
 struct PolumrakApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    @StateObject private var controller = DimmingController.shared
+    @StateObject private var controller: DimmingController
+
+    init() {
+        if AppInstanceLock.shared.isPrimary {
+            _controller = StateObject(wrappedValue: DimmingController.shared)
+        } else {
+            _controller = StateObject(
+                wrappedValue: DimmingController(startImmediately: false)
+            )
+        }
+    }
 
     var body: some Scene {
         MenuBarExtra {

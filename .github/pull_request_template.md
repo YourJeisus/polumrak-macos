@@ -1,18 +1,18 @@
-## What changed
+## Что изменилось
 
-Describe the focused change.
+Кратко опишите изменение.
 
-## Why
+## Зачем
 
-Explain the user or developer impact.
+Объясните влияние на пользователей или разработчиков.
 
-## Safety
+## Безопасность
 
-- [ ] Emergency disable (`⌃⌥⌘0`) still works.
-- [ ] Display/ColorSync state is restored on disable and quit.
-- [ ] No private Apple APIs were introduced.
+- [ ] Аварийное отключение (`⌃⌥⌘0`) продолжает работать.
+- [ ] Состояние дисплея и ColorSync восстанавливается при отключении и завершении приложения.
+- [ ] Закрытые API Apple не добавлены.
 
-## Validation
+## Проверка
 
-- [ ] Tests pass locally.
-- [ ] Relevant macOS and display setup is listed below.
+- [ ] Локальные тесты прошли.
+- [ ] Ниже указаны проверенные версии macOS и конфигурация дисплеев.
